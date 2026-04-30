@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroSync — Brain Processing Speed Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-50:  #E1F5EE;
+      --green-100: #9FE1CB;
+      --green-500: #1D9E75;
+      --green-700: #0F6E56;
+      --green-900: #04342C;
+
+      --blue-50:  #E6F1FB;
+      --blue-600: #185FA5;
+
+      --purple-50:  #EEEDFE;
+      --purple-700: #3C3489;
+
+      --amber-50:  #FAEEDA;
+      --amber-700: #633806;
+
+      --red-50:   #FCEBEB;
+      --red-500:  #E24B4A;
+      --red-900:  #501313;
+
+      --coral-50:  #FAECE7;
+      --coral-500: #D85A30;
+
+      --gray-50:  #F5F4F0;
+      --gray-100: #ECEAE3;
+      --gray-200: #D3D1C7;
+      --gray-400: #888780;
+      --gray-700: #444441;
+      --gray-900: #1C1C1A;
+
+      --bg:          #F7F6F2;
+      --surface:     #FFFFFF;
+      --border:      rgba(68,68,65,0.12);
+      --border-med:  rgba(68,68,65,0.22);
+      --text-primary:   #1C1C1A;
+      --text-secondary: #5F5E5A;
+      --text-muted:     #888780;
+
+      --font-body: 'Atkinson Hyperlegible', sans-serif; /* dyslexia-friendly */
+      --font-ui:   'DM Sans', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ─── Layout Shell ─────────────────────────────────── */
+    .shell {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    /* ─── Screens ──────────────────────────────────────── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ─── Fade-in animation ────────────────────────────── */
+    .fade-in {
+      animation: fadeUp 0.38s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Logo / Header ────────────────────────────────── */
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.75rem;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--green-500);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo-name {
+      font-family: var(--font-ui);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .logo-tag {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--green-700);
+      background: var(--green-50);
+      padding: 2px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ─── START SCREEN ─────────────────────────────────── */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green-700);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .hero-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--gray-50);
+    }
+
+    /* ─── Start Button ─────────────────────────────────── */
+    .btn-start {
+      width: 100%;
+      padding: 17px;
+      font-family: var(--font-ui);
+      font-size: 17px;
+      font-weight: 600;
+      background: var(--green-500);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-start:hover  { background: var(--green-700); }
+    .btn-start:active { transform: scale(0.98); }
+
+    /* ─── QUESTION SCREEN ──────────────────────────────── */
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .q-counter {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .timer-chip {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green-500);
+      animation: blink 1.1s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    /* Progress bar */
+    .progress-track {
+      height: 5px;
+      background: var(--gray-100);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green-500);
+      border-radius: 99px;
+      transition: width 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    /* Question card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      margin-bottom: 1rem;
+    }
+    .q-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .badge-word     { background: var(--blue-50);   color: var(--blue-600); }
+    .badge-sentence { background: var(--purple-50); color: var(--purple-700); }
+    .badge-reaction { background: var(--amber-50);  color: var(--amber-700); }
+
+    .q-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.45;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.005em;
+    }
+    .q-instruction {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    /* When used as the main sentence for reaction type */
+    .q-instruction.sentence-display {
+      font-size: 18px;
+      color: var(--text-primary);
+      font-weight: 400;
+      line-height: 1.7;
+      background: var(--gray-50);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-top: 0.75rem;
+      border-left: 3px solid var(--green-500);
+    }
+
+    /* Read Aloud button */
+    .read-aloud-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--gray-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .read-aloud-btn:hover { background: var(--gray-100); color: var(--text-primary); }
+    .read-aloud-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* Options grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .opt-btn {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1.5px solid var(--border-med);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--gray-50);
+      border-color: var(--gray-400);
+    }
+    .opt-btn:active:not(:disabled) { transform: scale(0.97); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct {
+      background: var(--green-50);
+      border-color: var(--green-500);
+      color: var(--green-900);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      background: var(--red-50);
+      border-color: var(--red-500);
+      color: var(--red-900);
+    }
+    /* Full-width single option */
+    .opt-btn.full { grid-column: 1 / -1; padding: 18px; font-size: 17px; }
+
+    /* Reaction button */
+    .reaction-area { text-align: center; padding: 1rem 0; }
+    .react-btn {
+      font-family: var(--font-ui);
+      font-size: 18px;
+      font-weight: 600;
+      padding: 20px 56px;
+      background: var(--green-50);
+      border: 2px solid var(--green-500);
+      border-radius: var(--radius-lg);
+      color: var(--green-700);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+      letter-spacing: -0.01em;
+    }
+    .react-btn:hover  { background: var(--green-100); }
+    .react-btn:active { transform: scale(0.96); }
+    .react-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+    /* Feedback banner */
+    .feedback {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+    .feedback.correct { background: var(--green-50); color: var(--green-700); border: 1px solid var(--green-100); }
+    .feedback.wrong   { background: var(--red-50);   color: #7a1e1e;          border: 1px solid #F09595; }
+    .feedback.neutral { background: var(--amber-50); color: var(--amber-700); border: 1px solid #FAC775; }
+
+    /* Next button */
+    .btn-next {
+      width: 100%;
+      padding: 15px;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--green-500);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: none;
+      transition: background 0.2s, transform 0.12s;
+      letter-spacing: -0.01em;
+    }
+    .btn-next:hover  { background: var(--green-700); }
+    .btn-next:active { transform: scale(0.98); }
+    .btn-next.visible { display: block; }
+
+    /* ─── RESULT SCREEN ────────────────────────────────── */
+    .result-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .result-emoji {
+      font-size: 52px;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .result-category {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .result-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .result-msg {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* Stats grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .stat-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+    }
+    .stat-tile-label {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .stat-tile-val {
+      font-family: var(--font-ui);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-tile-unit {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Breakdown card */
+    .breakdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .breakdown h3 {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 1rem;
+    }
+    .brow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .brow-label {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--text-secondary);
+      width: 82px;
+      flex-shrink: 0;
+    }
+    .brow-track {
+      flex: 1;
+      height: 7px;
+      background: var(--gray-100);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .brow-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .brow-time {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      width: 40px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Restart button */
+    .btn-restart {
+      width: 100%;
+      padding: 14px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 600;
+      background: none;
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-med);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-restart:hover { background: var(--gray-50); color: var(--text-primary); }
+
+    /* ─── Responsive ───────────────────────────────────── */
+    @media (max-width: 480px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .opt-btn.full { grid-column: auto; }
+      .stats-row    { grid-template-columns: 1fr; }
+      .hero-title   { font-size: 22px; }
+      .q-text       { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ════════════════════════════════════════
+       SCREEN: START
+  ════════════════════════════════════════ -->
+  <div class="screen active" id="screen-start">
+    <!-- Logo -->
+    <div class="logo-row fade-in">
+      <div class="logo-mark">
+        <!-- Simple brain / wave icon -->
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 10 Q5 4 10 4 Q15 4 17 10 Q15 16 10 16 Q5 16 3 10Z" stroke="#fff" stroke-width="1.5" fill="none"/>
+          <path d="M7 10 Q8.5 7 10 10 Q11.5 13 13 10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span class="logo-name">NeuroSync</span>
+      <span class="logo-tag">Quiz</span>
+    </div>
+
+    <!-- Hero card -->
+    <div class="hero-card fade-in">
+      <div class="hero-eyebrow">Brain Processing Speed</div>
+      <h1 class="hero-title">How fast does your brain process what you read?</h1>
+      <p class="hero-desc">
+        This short quiz measures how quickly you read and respond.
+        There are no right or wrong answers — just go at your own pace.
+        We will tell you your result at the end.
+      </p>
+      <div class="info-pills">
+        <span class="pill">⏱ About 2 minutes</span>
+        <span class="pill">📋 7 short questions</span>
+        <span class="pill">🔊 Read-aloud option</span>
+        <span class="pill">😌 No pressure</span>
+      </div>
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">Start Quiz →</button>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       SCREEN: QUESTION
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-question">
+    <!-- Logo (small) -->
+    <div class="logo-row" style="margin-bottom:1rem">
+      <div class="logo-mark" style="width:28px;height:28px;border-radius:8px">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:15px;height:15px">
+          <path d="M3 10 Q5 4 10 4 Q15 4 17 10 Q15 16 10 16 Q5 16 3 10Z" stroke="#fff" stroke-width="1.5" fill="none"/>
+          <path d="M7 10 Q8.5 7 10 10 Q11.5 13 13 10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <span class="logo-name" style="font-size:15px">NeuroSync</span>
+    </div>
+
+    <!-- Progress -->
+    <div class="q-header">
+      <span class="q-counter" id="q-counter">Question 1 of 7</span>
+      <div class="timer-chip">
+        <span class="timer-dot"></span>
+        <span id="timer-val">0.0s</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:14%"></div>
+    </div>
+
+    <!-- Animated question wrapper -->
+    <div id="q-wrap">
+      <!-- Question card -->
+      <div class="q-card">
+        <span class="q-type-badge" id="q-badge">Word Recognition</span>
+        <div class="q-text" id="q-text">Loading…</div>
+        <div class="q-instruction" id="q-instruction"></div>
+        <!-- Read aloud button -->
+        <button class="read-aloud-btn" onclick="readAloud()" id="read-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          Read question aloud
+        </button>
+      </div>
+
+      <!-- Answer area (options / reaction) -->
+      <div id="options-area"></div>
+
+      <!-- Feedback -->
+      <div id="feedback-area"></div>
+
+      <!-- Next button -->
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       SCREEN: RESULT
+  ════════════════════════════════════════ -->
+  <div class="screen" id="screen-result">
+    <!-- Filled dynamically by showResults() -->
+  </div>
+
+</div><!-- /.shell -->
+
+
+<script>
+  /* ─────────────────────────────────────────────────────────
+     QUIZ DATA — 7 questions, 3 types
+     ───────────────────────────────────────────────────────── */
+  const QUESTIONS = [
+    {
+      type: "word",
+      badge: "Word Recognition",
+      badgeClass: "badge-word",
+      text: "Which word is spelled correctly?",
+      instruction: "Tap the right spelling.",
+      options: ["freind", "friend", "frined", "freidn"],
+      answer: 1   // index of correct option
+    },
+    {
+      type: "sentence",
+      badge: "Sentence Understanding",
+      badgeClass: "badge-sentence",
+      text: "The dog ran to the park and chased a red ball.",
+      instruction: "What did the dog chase?",
+      options: ["A cat", "A ball", "A bird", "A stick"],
+      answer: 1
+    },
+    {
+      type: "word",
+      badge: "Word Recognition",
+      badgeClass: "badge-word",
+      text: "Which word means the opposite of 'fast'?",
+      instruction: "Pick the best match.",
+      options: ["Quick", "Slow", "Bright", "Loud"],
+      answer: 1
+    },
+    {
+      type: "reaction",
+      badge: "Reaction Speed",
+      badgeClass: "badge-reaction",
+      text: "Read the sentence below.",
+      instruction: "The cat sat on the warm sunny mat.",
+      // No options — user just taps "Got it!" when done reading
+      options: null,
+      answer: null
+    },
+    {
+      type: "sentence",
+      badge: "Sentence Understanding",
+      badgeClass: "badge-sentence",
+      text: "Maya put on her coat because it was cold outside.",
+      instruction: "Why did Maya put on her coat?",
+      options: ["It was raining", "It was cold", "It was dark", "She was tired"],
+      answer: 1
+    },
+    {
+      type: "word",
+      badge: "Word Recognition",
+      badgeClass: "badge-word",
+      text: "Which word is a color?",
+      instruction: "Tap the word that names a color.",
+      options: ["Happy", "Round", "Blue", "Tall"],
+      answer: 2
+    },
+    {
+      type: "reaction",
+      badge: "Reaction Speed",
+      badgeClass: "badge-reaction",
+      text: "Read the sentence below.",
+      instruction: "The boy opened the big red gift box slowly.",
+      options: null,
+      answer: null
+    }
+  ];
+
+  /* ─────────────────────────────────────────────────────────
+     STATE
+     ───────────────────────────────────────────────────────── */
+  let currentQ       = 0;      // current question index
+  let startTime      = 0;      // timestamp when question appeared
+  let timerInterval  = null;   // setInterval handle
+  let responseTimes  = [];     // array of elapsed seconds, one per question
+  let answered       = false;  // guard — prevent double-answer
+
+  /* ─────────────────────────────────────────────────────────
+     SCREEN HELPERS
+     ───────────────────────────────────────────────────────── */
+  /** Show only the screen with the given id */
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     QUIZ FLOW
+     ───────────────────────────────────────────────────────── */
+  /** Called by Start button */
+  function startQuiz() {
+    currentQ      = 0;
+    responseTimes = [];
+    answered      = false;
+    showScreen("screen-question");
+    loadQuestion(0);
+  }
+
+  /** Render question at index idx */
+  function loadQuestion(idx) {
+    answered = false;
+    const q     = QUESTIONS[idx];
+    const total = QUESTIONS.length;
+
+    /* --- progress bar & counter --- */
+    document.getElementById("q-counter").textContent =
+      "Question " + (idx + 1) + " of " + total;
+    document.getElementById("progress-fill").style.width =
+      ((idx + 1) / total * 100).toFixed(0) + "%";
+
+    /* --- badge --- */
+    const badge = document.getElementById("q-badge");
+    badge.textContent = q.badge;
+    badge.className   = "q-type-badge " + q.badgeClass;
+
+    /* --- question text & instruction --- */
+    document.getElementById("q-text").textContent = q.text;
+
+    const instr = document.getElementById("q-instruction");
+    instr.textContent = q.instruction;
+    // For reaction questions, style the sentence prominently
+    if (q.type === "reaction") {
+      instr.className = "q-instruction sentence-display";
+    } else {
+      instr.className = "q-instruction";
+    }
+
+    /* --- options area --- */
+    const optArea = document.getElementById("options-area");
+    optArea.innerHTML = "";
+
+    if (q.type === "reaction") {
+      // Reaction: single big button, no right/wrong
+      optArea.innerHTML =
+        '<div class="reaction-area">' +
+        '<button class="react-btn" id="react-btn" onclick="handleReaction()">' +
+        'Got it!' +
+        '</button></div>';
+    } else {
+      // Word / Sentence: option grid
+      const grid = document.createElement("div");
+      grid.className = "options-grid";
+      q.options.forEach(function(opt, i) {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = function() { handleAnswer(i, btn); };
+        grid.appendChild(btn);
+      });
+      optArea.appendChild(grid);
+    }
+
+    /* --- clear feedback & next button --- */
+    document.getElementById("feedback-area").innerHTML = "";
+    const nextBtn = document.getElementById("btn-next");
+    nextBtn.classList.remove("visible");
+    nextBtn.textContent = (idx === total - 1) ? "See my results →" : "Next →";
+
+    /* --- animate in --- */
+    const wrap = document.getElementById("q-wrap");
+    wrap.classList.remove("fade-in");
+    void wrap.offsetWidth;           // force reflow to restart animation
+    wrap.classList.add("fade-in");
+
+    /* --- start timer --- */
+    clearInterval(timerInterval);
+    startTime = Date.now();
+    timerInterval = setInterval(updateTimerDisplay, 100);
+  }
+
+  /** Live-update the timer chip */
+  function updateTimerDisplay() {
+    const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+    document.getElementById("timer-val").textContent = elapsed + "s";
+  }
+
+  /** Stop the timer and store elapsed time; returns elapsed in seconds */
+  function stopTimer() {
+    clearInterval(timerInterval);
+    const elapsed = (Date.now() - startTime) / 1000;
+    responseTimes.push(elapsed);
+    return elapsed;
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     ANSWER HANDLERS
+     ───────────────────────────────────────────────────────── */
+  /** Handle multiple-choice tap */
+  function handleAnswer(selectedIdx, btn) {
+    if (answered) return;     // prevent double-tap
+    answered = true;
+    const elapsed   = stopTimer();
+    const q         = QUESTIONS[currentQ];
+    const isCorrect = selectedIdx === q.answer;
+
+    // Disable all option buttons
+    document.querySelectorAll(".opt-btn").forEach(function(b) { b.disabled = true; });
+
+    // Highlight chosen and correct
+    btn.classList.add(isCorrect ? "correct" : "wrong");
+    if (!isCorrect) {
+      // Show which was correct
+      const allBtns = document.querySelectorAll(".opt-btn");
+      allBtns[q.answer].classList.add("correct");
+    }
+
+    // Show feedback banner
+    const fb = document.getElementById("feedback-area");
+    fb.innerHTML =
+      '<div class="feedback ' + (isCorrect ? "correct" : "wrong") + '">' +
+      (isCorrect
+        ? "Great — you answered in " + elapsed.toFixed(1) + "s"
+        : "The highlighted answer is correct. You answered in " + elapsed.toFixed(1) + "s"
+      ) +
+      '</div>';
+
+    // Show next button
+    document.getElementById("btn-next").classList.add("visible");
+  }
+
+  /** Handle reaction-type tap */
+  function handleReaction() {
+    if (answered) return;
+    answered = true;
+    const elapsed = stopTimer();
+
+    const btn = document.getElementById("react-btn");
+    btn.disabled    = true;
+    btn.textContent = "Recorded ✓";
+
+    const fb = document.getElementById("feedback-area");
+    fb.innerHTML =
+      '<div class="feedback neutral">' +
+      "Reading speed recorded: " + elapsed.toFixed(1) + "s" +
+      '</div>';
+
+    document.getElementById("btn-next").classList.add("visible");
+  }
+
+  /** Advance to next question or results */
+  function nextQuestion() {
+    currentQ++;
+    if (currentQ >= QUESTIONS.length) {
+      showResults();
+    } else {
+      loadQuestion(currentQ);
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     READ ALOUD (Web Speech API)
+     ───────────────────────────────────────────────────────── */
+  function readAloud() {
+    if (!window.speechSynthesis) {
+      alert("Sorry, your browser does not support text-to-speech.");
+      return;
+    }
+    window.speechSynthesis.cancel();   // stop any current speech
+
+    const q = QUESTIONS[currentQ];
+    let text;
+
+    if (q.type === "reaction") {
+      // Read the displayed sentence
+      text = q.instruction;
+    } else {
+      // Read question + instruction + options
+      text = q.text + ". " + q.instruction;
+      if (q.options) {
+        text += ". Options: " + q.options.join(", ") + ".";
+      }
+    }
+
+    const utterance    = new SpeechSynthesisUtterance(text);
+    utterance.rate     = 0.88;   // slightly slower — easier to follow
+    utterance.pitch    = 1.0;
+    utterance.lang     = "en-US";
+    window.speechSynthesis.speak(utterance);
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     RESULTS
+     ───────────────────────────────────────────────────────── */
+  /** Calculate average and render result screen */
+  function showResults() {
+    showScreen("screen-result");
+
+    // Average response time (seconds)
+    const avg = responseTimes.reduce(function(a, b) { return a + b; }, 0) / responseTimes.length;
+
+    /*
+      Scoring thresholds:
+        ≤ 3.0s  → Fast Processing
+        ≤ 6.0s  → Moderate Processing
+        > 6.0s  → Needs Support
+      These are illustrative — adjust after real user testing.
+    */
+    let category, emoji, message, badgeStyle, barColor;
+
+    if (avg <= 3.0) {
+      category   = "Fast Processing";
+      emoji      = "⚡";
+      message    = "Your brain reads and responds at a quick pace. You pick up information efficiently — that is a real strength! NeuroSync can still help you explore new reading strategies.";
+      badgeStyle = "background:#E1F5EE;color:#0F6E56";
+      barColor   = "#1D9E75";
+    } else if (avg <= 6.0) {
+      category   = "Moderate Processing";
+      emoji      = "🌟";
+      message    = "You take a thoughtful approach to reading — that is completely normal and healthy. NeuroSync tools like text highlighting and adjustable font sizes can make reading even more comfortable for you.";
+      badgeStyle = "background:#FAEEDA;color:#633806";
+      barColor   = "#EF9F27";
+    } else {
+      category   = "Needs Extra Support";
+      emoji      = "🤝";
+      message    = "You may benefit from assisted reading tools such as text-to-speech, larger fonts, and guided word highlighting. NeuroSync was built exactly for this — you are in the right place!";
+      badgeStyle = "background:#FAECE7;color:#993C1D";
+      barColor   = "#D85A30";
+    }
+
+    // Fastest and slowest times
+    const fastest = Math.min.apply(null, responseTimes);
+    const slowest = Math.max.apply(null, responseTimes);
+
+    // Build breakdown rows (bar chart per question)
+    const maxTime      = Math.max.apply(null, responseTimes);
+    const breakdownHTML = responseTimes.map(function(t, i) {
+      const q     = QUESTIONS[i];
+      const label = q.type === "word" ? "Word Q" + (i+1) :
+                    q.type === "sentence" ? "Sentence Q" + (i+1) :
+                    "Reaction Q" + (i+1);
+      const pct   = ((t / (maxTime || 1)) * 100).toFixed(0);
+      return (
+        '<div class="brow">' +
+        '<div class="brow-label">' + label + '</div>' +
+        '<div class="brow-track"><div class="brow-fill" style="width:' + pct + '%;background:' + barColor + '"></div></div>' +
+        '<div class="brow-time">' + t.toFixed(1) + 's</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    document.getElementById("screen-result").innerHTML =
+      '<div class="fade-in">' +
+
+      /* Logo (tiny) */
+      '<div class="logo-row" style="margin-bottom:1rem">' +
+      '<div class="logo-mark" style="width:28px;height:28px;border-radius:8px">' +
+      '<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:15px;height:15px">' +
+      '<path d="M3 10 Q5 4 10 4 Q15 4 17 10 Q15 16 10 16 Q5 16 3 10Z" stroke="#fff" stroke-width="1.5" fill="none"/>' +
+      '<path d="M7 10 Q8.5 7 10 10 Q11.5 13 13 10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>' +
+      '</svg></div>' +
+      '<span class="logo-name" style="font-size:15px">NeuroSync</span>' +
+      '</div>' +
+
+      /* Hero result card */
+      '<div class="result-hero">' +
+      '<div class="result-emoji">' + emoji + '</div>' +
+      '<div class="result-category">' + category + '</div>' +
+      '<span class="result-badge" style="' + badgeStyle + '">' + category + '</span>' +
+      '<p class="result-msg">' + message + '</p>' +
+      '</div>' +
+
+      /* Stats */
+      '<div class="stats-row">' +
+      '<div class="stat-tile">' +
+      '<div class="stat-tile-label">Average time</div>' +
+      '<div class="stat-tile-val">' + avg.toFixed(1) + '<span class="stat-tile-unit"> s</span></div>' +
+      '</div>' +
+      '<div class="stat-tile">' +
+      '<div class="stat-tile-label">Questions</div>' +
+      '<div class="stat-tile-val">' + QUESTIONS.length + '</div>' +
+      '</div>' +
+      '<div class="stat-tile">' +
+      '<div class="stat-tile-label">Fastest</div>' +
+      '<div class="stat-tile-val">' + fastest.toFixed(1) + '<span class="stat-tile-unit"> s</span></div>' +
+      '</div>' +
+      '<div class="stat-tile">' +
+      '<div class="stat-tile-label">Slowest</div>' +
+      '<div class="stat-tile-val">' + slowest.toFixed(1) + '<span class="stat-tile-unit"> s</span></div>' +
+      '</div>' +
+      '</div>' +
+
+      /* Per-question breakdown */
+      '<div class="breakdown">' +
+      '<h3>Response time per question</h3>' +
+      breakdownHTML +
+      '</div>' +
+
+      /* Restart */
+      '<button class="btn-restart" onclick="restartQuiz()">↩ Try again</button>' +
+
+      '</div>';
+  }
+
+  /** Reset everything and go back to start */
+  function restartQuiz() {
+    currentQ      = 0;
+    responseTimes = [];
+    answered      = false;
+    clearInterval(timerInterval);
+    showScreen("screen-start");
+  }
+</script>
+</body>
+</html>
